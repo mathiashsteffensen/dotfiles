@@ -84,6 +84,34 @@ function install_command_if_not_present() {
     fi
 }
 
+# The Neovim config uses vim.uv (0.10) and vim.lsp.config (0.11), so an older
+# Neovim, such as Ubuntu's 0.9.5 package, must be replaced.
+function ensure_neovim() {
+    local version
+    local major
+    local minor
+
+    if command -v nvim >/dev/null 2>&1; then
+        version="$(nvim --version | head -n 1 | sed 's/^NVIM v//')"
+        major="${version%%.*}"
+        minor="${version#*.}"
+        minor="${minor%%.*}"
+
+        if (( 10#$major > 0 || 10#$minor >= 11 )); then
+            return
+        fi
+
+        echo "Neovim $version is older than 0.11.3; installing a newer one."
+    fi
+
+    title "Installing Neovim..."
+    if brew list --formula neovim >/dev/null 2>&1; then
+        brew upgrade neovim
+    else
+        brew install neovim
+    fi
+}
+
 function initialize_homebrew() {
     local brew_prefix
 
@@ -216,7 +244,7 @@ install_gh_extension_if_not_present "dlvhdr/gh-enhance"
 install_command_if_not_present "delta" "delta" "brew install git-delta"
 install_command_if_not_present "tuicr" "tuicr" "brew install tuicr"
 install_command_if_not_present "lazysql" "lazysql" "brew install lazysql"
-install_command_if_not_present "nvim" "Neovim" "brew install neovim"
+ensure_neovim
 install_command_if_not_present "shellcheck" "ShellCheck" "brew install shellcheck"
 install_command_if_not_present "shfmt" "shfmt" "brew install shfmt"
 install_command_if_not_present "bash-language-server" "Bash language server" "brew install bash-language-server"
