@@ -3,12 +3,23 @@
 # The Helm patterns match Zed's file_types and Neovim's filetype rules.
 [file_types]
 dockerfile = ["Dockerfile", "Dockerfile.*"]
-helm = ["**/templates/**/*.tpl", "**/templates/**/*.yaml", "**/templates/**/*.yml"]
-jsonc = ["tsconfig*.json", "jsconfig*.json", "**/.vscode/*.json", "**/zed/*.json", "**/.zed/*.json"]
+helm = [
+    "**/templates/**/*.tpl",
+    "**/templates/**/*.yaml",
+    "**/templates/**/*.yml",
+]
+jsonc = [
+    "tsconfig*.json",
+    "jsconfig*.json",
+    "**/.vscode/*.json",
+    "**/zed/*.json",
+    "**/.zed/*.json",
+]
 
 [lsp.gopls]
 command = "gopls"
 filetypes = ["go", "mod"]
+settings = { gopls = { diagnosticsDelay = "0s" } }
 
 # Ruby LSP also reports RuboCop offenses when the project's bundle has RuboCop. With the launcher, a
 # `bundle update` that fails offline does not make it delete the .ruby-lsp bundle your editors share.
