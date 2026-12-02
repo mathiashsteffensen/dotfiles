@@ -163,15 +163,20 @@ function install_ruby_gem_if_not_present() {
     fi
 }
 
+# `gh extension list` needs a gh login, and the agent sandboxes have none, so it
+# reports nothing there and the install runs on every setup. Check the directory
+# that `gh extension install` fills instead.
 function install_gh_extension_if_not_present() {
     local repository="$1"
-    local installed_extensions
+    local name="${repository#*/}"
+    local extensions_dir="${XDG_DATA_HOME:-$HOME/.local/share}/gh/extensions"
 
-    installed_extensions="$(gh extension list 2>/dev/null || true)"
-    if [[ "$installed_extensions" != *"$repository"* ]]; then
-        title "Installing $repository..."
-        gh extension install "$repository"
+    if [[ -d "$extensions_dir/$name" ]]; then
+        return
     fi
+
+    title "Installing $repository..."
+    gh extension install "$repository"
 }
 
 # Homebrew's Linux requirements (https://docs.brew.sh/Homebrew-on-Linux#requirements) and
