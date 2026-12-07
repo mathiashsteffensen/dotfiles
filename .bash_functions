@@ -221,3 +221,43 @@ commit() {
     # Commit these changes if user confirms
     gum confirm "Commit changes?" && git commit -m "$SUMMARY" -m "$DESCRIPTION"
 }
+
+# Generate a new Ed25519 SSH key in ~/.ssh, add it to ssh-agent, and copy the public key
+new-ssh-key() {
+	if [[ $# -lt 1 || $# -gt 2 || -z "$1" || "$1" == -* ]]; then
+		printf 'Usage: new-ssh-key <name> [comment]\n' >&2
+		return 2
+	fi
+
+	local name="$1"
+	local comment="${2:-$name}"
+	if [[ "$name" == */* || "$name" == "." || "$name" == ".." ]]; then
+		printf 'new-ssh-key: name must be a filename under ~/.ssh: %s\n' "$name" >&2
+		return 2
+	fi
+
+	local key_path="$HOME/.ssh/$name"
+	if [[ -e "$key_path" || -L "$key_path" || -e "${key_path}.pub" || -L "${key_path}.pub" ]]; then
+		printf 'new-ssh-key: key already exists at %s\n' "$key_path" >&2
+		return 1
+	fi
+
+	[[ -d "$HOME/.ssh" ]] || mkdir -m 700 "$HOME/.ssh" || return
+	ssh-keygen -t ed25519 -f "$key_path" -C "$comment" || return
+
+	local add_status=0
+	if [[ "$OSTYPE" == darwin* ]]; then
+		/usr/bin/ssh-add --apple-use-keychain "$key_path" || add_status=$?
+	else
+		ssh-add "$key_path" || add_status=$?
+	fi
+
+	if command -v pbcopy >/dev/null 2>&1 && pbcopy < "${key_path}.pub" 2>/dev/null; then
+		printf '\nPublic key (copied to clipboard):\n'
+	else
+		printf '\nPublic key (%s.pub):\n' "$key_path"
+	fi
+	cat "${key_path}.pub"
+
+	return "$add_status"
+}

@@ -1,6 +1,9 @@
 {
+  "vim": {
+    "default_mode": "insert",
+  },
   "markdown_preview": {
-    "font_family": "Fira Code"
+    "font_family": "Fira Code",
   },
   "ui_font_family": "Fira Code",
   "ui_font_weight": 500.0,
