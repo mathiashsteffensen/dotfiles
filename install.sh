@@ -295,6 +295,7 @@ link_config "$DOTFILES_DIR/config/zed/settings.json" "$xdg_config_dir/zed/settin
 link_config "$DOTFILES_DIR/config/zed/keymap.json" "$xdg_config_dir/zed/keymap.json"
 link_config "$DOTFILES_DIR/config/zed/tasks.json" "$xdg_config_dir/zed/tasks.json"
 link_config "$DOTFILES_DIR/config/zed/go-to-test.sh" "$xdg_config_dir/zed/go-to-test.sh"
+link_config "$DOTFILES_DIR/config/zed/snippets" "$xdg_config_dir/zed/snippets"
 link_config "$DOTFILES_DIR/config/nvim" "$xdg_config_dir/nvim"
 link_config "$DOTFILES_DIR/config/gh-dash/config.yml" "$xdg_config_dir/gh-dash/config.yml"
 link_config "$DOTFILES_DIR/config/lazygit/config.yml" "$lazygit_config_dir/config.yml"
