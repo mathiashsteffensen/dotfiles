@@ -223,6 +223,10 @@ initialize_homebrew
 if is_macos; then
     install_command_if_not_present "ghostty" "Ghostty" "brew install --cask ghostty"
     install_command_if_not_present "kero" "Kero" "brew install --cask kero"
+    if ! brew list --cask font-fira-code-nerd-font >/dev/null 2>&1; then
+        title "Installing FiraCode Nerd Font..."
+        brew install --cask font-fira-code-nerd-font
+    fi
     install_command_if_not_present "zed" "Zed" "brew install --cask zed"
 fi
 install_command_if_not_present "go" "Go" "brew install go"

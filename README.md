@@ -56,7 +56,7 @@ This repository contains my Bash configuration files and scripts to manage them 
 The installer also installs the tooling I regularly use from the terminal during my development workflow:
 
 - [JULIA coding harness](https://github.com/mathiashsteffensen/julia-cli), updated to the latest commit on each run
-- Ghostty and Kero terminals (macOS only)
+- Ghostty, Kero, and FiraCode Nerd Font (macOS only)
 - Go compiler and `gopls`
 - `rbenv`, `ruby-build`, and the latest stable Ruby
 - Ruby LSP via RubyGems
@@ -76,7 +76,7 @@ On each run, the installer installs or updates JULIA with `go install github.com
 
 JULIA's language servers are in `config/julia/lsp.toml`. Because `~/.config/julia/config.shared.toml` also holds local secrets, the installer does not link it: it copies `lsp.toml` into that file between two marker lines and replaces that block on each run. All JULIA profiles get these servers. Run the installer again after you edit `lsp.toml`. Do not edit the block in `config.shared.toml` directly.
 
-On Linux (tested on Ubuntu 26.04), the installer uses Homebrew in `/home/linuxbrew/.linuxbrew` and skips the Ghostty, Kero, and Zed casks, which require macOS. It starts by installing [Homebrew's Linux requirements](https://docs.brew.sh/Homebrew-on-Linux#requirements) and [ruby-build's suggested Ubuntu packages](https://github.com/rbenv/ruby-build/wiki#ubuntudebianmint) with `apt-get`, which asks for your sudo password, and it builds Ruby against Ubuntu's OpenSSL and libyaml.
+On Linux (tested on Ubuntu 26.04), the installer uses Homebrew in `/home/linuxbrew/.linuxbrew` and skips the macOS-only casks (Ghostty, Kero, FiraCode Nerd Font, and Zed). It starts by installing [Homebrew's Linux requirements](https://docs.brew.sh/Homebrew-on-Linux#requirements) and [ruby-build's suggested Ubuntu packages](https://github.com/rbenv/ruby-build/wiki#ubuntudebianmint) with `apt-get`, which asks for your sudo password, and it builds Ruby against Ubuntu's OpenSSL and libyaml.
 
 ### Neovim
 
