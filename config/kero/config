@@ -17,3 +17,4 @@ keybind = cmd+down=pane.split.down
 keybind = cmd+f=pane.zoom
 cursor-style = bar
 copy-on-select = true
+host = jarvis=gold-but-driver.exe.xyz

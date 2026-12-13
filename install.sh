@@ -84,8 +84,8 @@ function install_command_if_not_present() {
     fi
 }
 
-# The Neovim config uses vim.uv (0.10) and vim.lsp.config (0.11), so an older
-# Neovim, such as Ubuntu's 0.9.5 package, must be replaced.
+# LazyVim requires Neovim 0.11.2+, so an older Neovim, such as Ubuntu's 0.9.5
+# package, must be replaced.
 function ensure_neovim() {
     local version
     local major
@@ -250,6 +250,9 @@ install_command_if_not_present "delta" "delta" "brew install git-delta"
 install_command_if_not_present "tuicr" "tuicr" "brew install tuicr"
 install_command_if_not_present "lazysql" "lazysql" "brew install lazysql"
 ensure_neovim
+install_command_if_not_present "fd" "fd" "brew install fd"
+install_command_if_not_present "fzf" "fzf" "brew install fzf"
+install_command_if_not_present "tree-sitter" "tree-sitter CLI" "brew install tree-sitter-cli"
 install_command_if_not_present "shellcheck" "ShellCheck" "brew install shellcheck"
 install_command_if_not_present "shfmt" "shfmt" "brew install shfmt"
 install_command_if_not_present "bash-language-server" "Bash language server" "brew install bash-language-server"

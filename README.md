@@ -28,7 +28,7 @@ This repository contains my Bash configuration files and scripts to manage them 
 - `config/ghostty/config` - Ghostty terminal settings
 - `config/kero/config` - Kero terminal settings
 - `config/zed/settings.json` - Zed editor settings
-- `config/nvim/` - Neovim settings and pinned plugin versions
+- `config/nvim/` - LazyVim configuration, enabled extras, and pinned plugin versions
 - `config/gh-dash/config.yml` - gh-dash diff pager and keybindings for tuicr and ENHANCE
 - `config/lazygit/config.yml` - lazygit diff pager and keybindings for tuicr, PR merge, and New tag
 
@@ -65,8 +65,8 @@ The installer also installs the tooling I regularly use from the terminal during
 - lazysql
 - Zed (macOS only) and Neovim text editors
 - Node.js runtime
-- Neovim language servers for JavaScript/TypeScript, Terraform, Dockerfiles, HTML/CSS/JSON, YAML, and Helm
-- Terraform and Helm CLIs, Prettier, and ripgrep
+- Neovim language servers for Bash, JavaScript/TypeScript, Terraform, Dockerfiles, HTML/CSS/JSON, YAML, and Helm
+- Terraform and Helm CLIs, Prettier, ripgrep, `fd`, `fzf`, and `tree-sitter-cli`
 
 The installer links Ghostty, Kero, Zed, Neovim, and gh-dash settings under `${XDG_CONFIG_HOME:-$HOME/.config}`. It links lazygit settings into the directory that `lazygit --print-config-dir` reports; on macOS that is `~/Library/Application Support/lazygit` unless `XDG_CONFIG_HOME` is set. It installs `rbenv`, `ruby-build`, and the latest stable Ruby known to `ruby-build`, then selects it as rbenv’s global default. Zed is configured to automatically install its Ruby and Terraform extensions; TypeScript and Go support are built in. The installer also installs `gopls`, `ruby-lsp`, RuboCop, and a standalone `terraform-ls` for Neovim. Existing files and directories are backed up as `.bak` (or `.bak.1`, `.bak.2`, etc. when needed) before being replaced with symbolic links.
 
@@ -80,36 +80,39 @@ On Linux (tested on Ubuntu 26.04), the installer uses Homebrew in `/home/linuxbr
 
 ### Neovim
 
-Run `nvim .` from a project directory. Zed is the shell and Git editor when it is installed; otherwise Neovim is. Neovim uses [Ayu Dark](https://github.com/Shatur/neovim-ayu), matching Zed's theme; font and font size come from Ghostty.
+Run `nvim .` from a project directory. Zed is the shell and Git editor when it is installed; otherwise Neovim is. Neovim uses [LazyVim](https://www.lazyvim.org/) with a custom `julia` colorscheme that matches JULIA's active theme (`amber`, `cobalt`, `violet`, or `jade`) and updates live when JULIA changes themes; font and font size come from the terminal.
 
-Requires Neovim 0.11.3+ and TypeScript 7+ (which includes the native `tsc --lsp` server). The installer installs Neovim when it is missing or older than 0.11.3, but otherwise only adds missing tools and does not upgrade existing ones; use `brew upgrade typescript` if needed. On first launch, [lazy.nvim](https://lazy.folke.io/) downloads the plugins; this needs internet access. Plugin revisions are tracked in `config/nvim/lazy-lock.json`. Use `:Lazy restore` after pulling changes to restore those revisions, or `:Lazy update` to deliberately update them and the lockfile.
+Requires Neovim 0.11.2+ and TypeScript 7+ (which includes the native `tsc --lsp` server). The installer installs Neovim when it is missing or older than 0.11.3, plus LazyVim's CLI tools (`fd`, `fzf`, `ripgrep`, `lazygit`, and `tree-sitter-cli`), but otherwise only adds missing tools and does not upgrade existing ones; use `brew upgrade typescript` if needed. On first launch, [lazy.nvim](https://lazy.folke.io/) downloads LazyVim, its plugins, and Treesitter parsers; this needs internet access. Enabled LazyVim extras are tracked in `config/nvim/lazyvim.json` (manageable with `:LazyExtras`), and plugin revisions are tracked in `config/nvim/lazy-lock.json` (`:Lazy restore` restores them; `:Lazy update` updates them and the lockfile).
 
-Language support uses Neovim's built-in LSP client with [nvim-lspconfig](https://github.com/neovim/nvim-lspconfig), Blink completion, and [Conform](https://github.com/stevearc/conform.nvim) for format-on-save:
+Language support uses LazyVim's language extras (`lang.ruby`, `lang.go`, `lang.typescript` with native `tsc`, `lang.terraform`, `lang.docker`, `lang.json`, `lang.yaml`, `lang.helm`, and `formatting.prettier`) plus `bashls`, `html`, and `cssls`. The servers installed by `install.sh` run directly from `PATH` (`mason = false` and `mason.nvim` `PATH = "append"`), while Mason installs supplemental tools such as `lua_ls`, `stylua`, `goimports`, `gofumpt`, `golangci-lint`, `tflint`, and `hadolint`:
 
 | Language                            | Language server              | Save formatter                      |
 | ----------------------------------- | ---------------------------- | ----------------------------------- |
 | Ruby                                | `ruby-lsp` + `rubocop --lsp` | RuboCop safe autocorrection         |
-| Go                                  | `gopls`                      | `gofmt`                             |
+| Go                                  | `gopls`                      | `goimports` + `gofumpt`             |
 | JavaScript / TypeScript / JSX / TSX | TypeScript 7's native `tsc`  | Prettier                            |
 | Terraform                           | `terraform-ls`               | `terraform fmt`                     |
 | Dockerfile                          | `docker-langserver`          | None                                |
 | HTML / CSS / JSON                   | VS Code language servers     | Prettier                            |
 | YAML / Helm values                  | `yaml-language-server`       | Prettier                            |
 | Helm templates                      | `helm_ls`                    | Disabled to protect template syntax |
+| Bash / Shell                        | `bash-language-server`       | `shfmt`                             |
 
-Ruby executables come from the active rbenv version, without a `bundle exec` wrapper, matching Zed's launch behavior. Install `ruby-lsp` and `rubocop` for each Ruby version you use. Ruby LSP can manage its own bundle internally. RuboCop alone owns Ruby linting and save formatting to avoid duplicate diagnostics/formatters. Prettier prefers a project's local installation when available. Helm file associations preserve Zed's `templates/**/*.tpl`, `templates/**/*.yaml`, and `templates/**/*.yml` patterns.
+Ruby executables come from the active rbenv version, without a `bundle exec` wrapper, matching Zed's launch behavior. Install `ruby-lsp` and `rubocop` for each Ruby version you use. Ruby LSP can manage its own bundle internally. RuboCop alone owns Ruby linting and save formatting to avoid duplicate diagnostics/formatters. Prettier prefers a project's local installation when available. Helm file associations come from `helm-ls.nvim` and match Zed's `templates/**/*.tpl`, `templates/**/*.yaml`, and `templates/**/*.yml` patterns.
 
-Vim editing commands are retained except `T`, which opens the Go or Ruby test file in normal mode. Zed also enables Vim mode and uses the same shortcut: `file.go` → `file_test.go`, and `app/path/file.rb` or `lib/path/file.rb` → `specs/path/file_test.rb`. Existing test files stay open. These shortcuts add IDE features (`Space` is the leader):
+In Go and Ruby buffers, `T` in normal mode opens the matching test file, matching Zed's `Shift-T` shortcut: `file.go` → `file_test.go`, and `app/path/file.rb` or `lib/path/file.rb` → `specs/path/file_test.rb`. Existing test files stay open. Common LazyVim shortcuts (`Space` is the leader; pause after `Space` for which-key):
 
 | Keys                                      | Action                                                      |
 | ----------------------------------------- | ----------------------------------------------------------- |
-| `Space ff` / `Space fg` / `Space fb`      | Find files / search project text / switch buffers           |
+| `Space e`                                 | Toggle file explorer                                        |
+| `Space ff` / `Space /` / `Space fb`       | Find files / search project text / switch buffers           |
 | `gd` / `gr` / `K`                         | Definition / references / documentation (with LSP attached) |
-| `Space rn` / `Space ca`                   | Rename symbol / code action                                 |
-| `Space e` / `[d` / `]d`                   | Diagnostic details / previous / next diagnostic             |
+| `Space cr` / `Space ca`                   | Rename symbol / code action                                 |
+| `Space cd` / `[d` / `]d`                  | Line diagnostics / previous / next diagnostic               |
+| `Space gg`                                | Open lazygit                                                |
 | `Ctrl-n` / `Ctrl-p` / `Ctrl-y` / `Ctrl-e` | Next / previous / accept / dismiss completion               |
 
-Searches use the current working directory, so launch Neovim from the project root. `:Explore` opens the built-in file browser. `:Tutor` starts the interactive Vim tutorial; `:checkhealth vim.lsp` and `:ConformInfo` diagnose language servers and formatters. No Nerd Font, tmux, or GUI is required. Filetype syntax highlighting uses Neovim's runtime plus `vim-helm`; there is no Treesitter parser installation to maintain.
+`:Tutor` starts the interactive Vim tutorial; `:LazyHealth`, `:checkhealth vim.lsp`, and `:ConformInfo` diagnose plugins, language servers, and formatters. LazyVim uses Nerd Font icons (Ghostty bundles Symbols Nerd Font; other terminals need a Nerd Font or Symbols Nerd Font to display glyphs).
 
 ### Pull request review
 
