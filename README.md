@@ -80,7 +80,7 @@ On Linux (tested on Ubuntu 26.04), the installer uses Homebrew in `/home/linuxbr
 
 ### Neovim
 
-Run `nvim .` from a project directory. Zed is the shell and Git editor when it is installed; otherwise Neovim is. Neovim uses [LazyVim](https://www.lazyvim.org/) with a custom `julia` colorscheme that matches JULIA's active theme (`amber`, `cobalt`, `violet`, or `jade`) and updates live when JULIA changes themes; font and font size come from the terminal.
+Run `nvim .` from a project directory. Zed is the shell and Git editor when it is installed; otherwise Neovim is. Neovim uses [LazyVim](https://www.lazyvim.org/) with a custom `julia` colorscheme that matches JULIA's active theme (`amber`, `cobalt`, `violet`, `jade`, or `crimson`) and updates live when JULIA changes themes; font and font size come from the terminal.
 
 Requires Neovim 0.11.2+ and TypeScript 7+ (which includes the native `tsc --lsp` server). The installer installs Neovim when it is missing or older than 0.11.3, plus LazyVim's CLI tools (`fd`, `fzf`, `ripgrep`, `lazygit`, and `tree-sitter-cli`), but otherwise only adds missing tools and does not upgrade existing ones; use `brew upgrade typescript` if needed. On first launch, [lazy.nvim](https://lazy.folke.io/) downloads LazyVim, its plugins, and Treesitter parsers; this needs internet access. Enabled LazyVim extras are tracked in `config/nvim/lazyvim.json` (manageable with `:LazyExtras`), and plugin revisions are tracked in `config/nvim/lazy-lock.json` (`:Lazy restore` restores them; `:Lazy update` updates them and the lockfile).
 

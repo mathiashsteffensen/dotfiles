@@ -231,6 +231,63 @@ M.themes = {
     brand_mid = "#1FD8A4",
     brand_end = "#86EAD4",
   },
+
+  crimson = {
+    canvas = "#111110",
+    surface = "#191918",
+    inset = "#0A0A09",
+    selected = "#2A2A28",
+    callout = "#201318",
+    selection = "#5C1839",
+    track = "#514F4B",
+    badge = "#222221",
+    badge_muted = "#2A2A28",
+    chip = "#31312E",
+
+    border = "#494844",
+    border_accent = "#E93D82",
+
+    text = "#EEEEEC",
+    muted = "#B5B3AD",
+    subtle = "#7C7B74",
+    faint = "#62605B",
+    badge_text = "#FDD3E8",
+    inverse_text = "#111110",
+    key_hint = "#FDD3E8",
+
+    focus = "#FF92AD",
+    accent = "#FFE7B3",
+    heading = "#FFE7B3",
+    heading_primary = "#FF92AD",
+    info = "#4CCCE6",
+    link = "#75C7F0",
+    success = "#3DD68C",
+    caution = "#FFC53D",
+    failure = "#EC6142",
+
+    added = "#3DD68C",
+    removed = "#EC6142",
+    added_bg = "#132D21",
+    added_word_bg = "#174933",
+    removed_bg = "#391714",
+    removed_word_bg = "#5E1C16",
+
+    syntax_comment = "#7C7B74",
+    syntax_constant = "#FFA057",
+    syntax_keyword = "#FF92AD",
+    syntax_string = "#3DD68C",
+    syntax_function = "#4CCCE6",
+    syntax_variable = "#FFE7B3",
+    syntax_property = "#FDD3E8",
+    syntax_type = "#75C7F0",
+    syntax_param = "#FFC53D",
+    syntax_operator = "#B5B3AD",
+    syntax_heading = "#FFE7B3",
+
+    brand_start = "#E93D82",
+    brand_mid = "#FF92AD",
+    brand_end = "#FFE7B3",
+  },
 }
 
 return M
