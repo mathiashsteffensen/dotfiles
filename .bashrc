@@ -130,3 +130,26 @@ unset -f ssh_agent_unreachable
 if [ -f ~/.bashrc.local ]; then
   . ~/.bashrc.local
 fi
+
+# ------------------------------------------------------------------------------
+#  Shell Completion
+# ------------------------------------------------------------------------------
+# Guard on interactive shells because non-interactive login shells (such as bash -l jobs) source .bashrc.
+if [[ $- == *i* ]]; then
+  if [[ -n "${HOMEBREW_PREFIX-}" && -r "$HOMEBREW_PREFIX/etc/profile.d/bash_completion.sh" ]]; then
+    # shellcheck disable=SC1091
+    . "$HOMEBREW_PREFIX/etc/profile.d/bash_completion.sh"
+  elif [[ -r /usr/share/bash-completion/bash_completion ]]; then
+    # shellcheck disable=SC1091
+    . /usr/share/bash-completion/bash_completion
+  elif [[ -r /etc/bash_completion ]]; then
+    # shellcheck disable=SC1091
+    . /etc/bash_completion
+  fi
+
+  # Cobra's completion script requires bash-completion (_init_completion or _get_comp_words_by_ref).
+  if command -v julia >/dev/null 2>&1 &&
+    { declare -F _init_completion >/dev/null 2>&1 || declare -F _get_comp_words_by_ref >/dev/null 2>&1; }; then
+    eval "$(julia completion bash)"
+  fi
+fi

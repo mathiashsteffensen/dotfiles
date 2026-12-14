@@ -1,4 +1,4 @@
-command = /bin/bash
+command = /opt/homebrew/bin/bash
 
 desktop-notifications = true
 

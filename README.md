@@ -56,6 +56,7 @@ This repository contains my Bash configuration files and scripts to manage them 
 The installer also installs the tooling I regularly use from the terminal during my development workflow:
 
 - [JULIA coding harness](https://github.com/mathiashsteffensen/julia-cli), updated to the latest commit on each run
+- Homebrew Bash (macOS only) and `bash-completion@2`
 - Ghostty, Kero, and FiraCode Nerd Font (macOS only)
 - Go compiler and `gopls`
 - `rbenv`, `ruby-build`, and the latest stable Ruby

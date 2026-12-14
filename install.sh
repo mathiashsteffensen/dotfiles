@@ -84,6 +84,16 @@ function install_command_if_not_present() {
     fi
 }
 
+function install_brew_formula_if_not_present() {
+    local formula="$1"
+    local display_name="$2"
+
+    if ! brew list --formula "$formula" >/dev/null 2>&1; then
+        title "Installing $display_name..."
+        brew install "$formula"
+    fi
+}
+
 # LazyVim requires Neovim 0.11.2+, so an older Neovim, such as Ubuntu's 0.9.5
 # package, must be replaced.
 function ensure_neovim() {
@@ -221,6 +231,8 @@ initialize_homebrew
 install_command_if_not_present "brew" "Homebrew" 'installer="$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)" && /bin/bash -c "$installer"'
 initialize_homebrew
 if is_macos; then
+    # macOS ships Bash 3.2; Ghostty and Kero use Homebrew's Bash for bash-completion@2.
+    install_brew_formula_if_not_present "bash" "Bash"
     install_command_if_not_present "ghostty" "Ghostty" "brew install --cask ghostty"
     install_command_if_not_present "kero" "Kero" "brew install --cask kero"
     if ! brew list --cask font-fira-code-nerd-font >/dev/null 2>&1; then
@@ -229,6 +241,7 @@ if is_macos; then
     fi
     install_command_if_not_present "zed" "Zed" "brew install --cask zed"
 fi
+install_brew_formula_if_not_present "bash-completion@2" "bash-completion@2"
 install_command_if_not_present "go" "Go" "brew install go"
 install_command_if_not_present "node" "Node.js" "brew install node"
 # From Homebrew, not `go install`: JULIA's sandbox can run /opt/homebrew/bin but not Go's bin directory.
