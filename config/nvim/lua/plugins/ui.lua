@@ -8,6 +8,12 @@ return {
           { section = "startup" },
         },
       },
+      lazygit = {
+        win = {
+          -- Let LazyGit handle double Esc instead of switching Neovim to Normal mode.
+          keys = { term_normal = false },
+        },
+      },
     },
   },
 }
