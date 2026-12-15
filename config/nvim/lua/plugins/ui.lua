@@ -14,6 +14,15 @@ return {
           keys = { term_normal = false },
         },
       },
+      picker = {
+        sources = {
+          -- Show dotfiles. Snacks defaults to hidden = false, and .git stays excluded.
+          files = { hidden = true },
+          grep = { hidden = true },
+          grep_word = { hidden = true },
+          explorer = { hidden = true },
+        },
+      },
     },
   },
 }
