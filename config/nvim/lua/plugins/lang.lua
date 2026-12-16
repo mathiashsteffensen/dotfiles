@@ -40,7 +40,14 @@ return {
         bashls = { mason = false },
         cssls = { mason = false },
         dockerls = { mason = false },
-        gopls = { mason = false },
+        gopls = {
+          mason = false,
+          settings = {
+            gopls = {
+              analyses = { ST1000 = false },
+            },
+          },
+        },
         helm_ls = { mason = false },
         html = { mason = false },
         jsonls = { mason = false },
