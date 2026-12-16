@@ -76,4 +76,10 @@ return {
       ensure_installed = { "css" },
     },
   },
+
+  {
+    "MeanderingProgrammer/render-markdown.nvim",
+    ft = "markdown",
+    opts = {},
+  },
 }
