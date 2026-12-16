@@ -14,6 +14,27 @@ return {
   {
     "neovim/nvim-lspconfig",
     opts = {
+      diagnostics = {
+        virtual_text = {
+          format = function(diagnostic)
+            if diagnostic.source ~= "typecheck" then
+              return diagnostic.message
+            end
+
+            -- golangci-lint puts a package header before the actual compiler errors.
+            local first_error = diagnostic.message:match("^: # [^\n]+\n([^\n]+)")
+            if not first_error then
+              return diagnostic.message
+            end
+
+            local location, message = first_error:match("^(.-:%d+:%d+): (.+)$")
+            if message then
+              return ("%s (%s)"):format(message, location)
+            end
+            return first_error
+          end,
+        },
+      },
       servers = {
         -- Reuse the servers installed by install.sh instead of installing duplicates via Mason.
         bashls = { mason = false },
