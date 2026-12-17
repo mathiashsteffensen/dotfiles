@@ -15,6 +15,7 @@ keybind = cmd+shift+f=find.open
 keybind = cmd+right=pane.split.right
 keybind = cmd+down=pane.split.down
 keybind = cmd+f=pane.zoom
+keybind = cmd+plus=text.bigger
 cursor-style = bar
 copy-on-select = true
 host = jarvis=gold-but-driver.exe.xyz
