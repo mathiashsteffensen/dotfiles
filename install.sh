@@ -239,7 +239,6 @@ if is_macos; then
         title "Installing FiraCode Nerd Font..."
         brew install --cask font-fira-code-nerd-font
     fi
-    install_command_if_not_present "zed" "Zed" "brew install --cask zed"
 fi
 install_brew_formula_if_not_present "bash-completion@2" "bash-completion@2"
 install_command_if_not_present "go" "Go" "brew install go"
@@ -308,14 +307,9 @@ title "Installing application configuration..."
 xdg_config_dir="${XDG_CONFIG_HOME:-$HOME/.config}"
 # On macOS lazygit reads ~/Library/Application Support unless XDG_CONFIG_HOME is set.
 lazygit_config_dir="$(lazygit --print-config-dir)"
-mkdir -p "$xdg_config_dir/ghostty" "$xdg_config_dir/kero" "$xdg_config_dir/zed" "$xdg_config_dir/gh-dash" "$xdg_config_dir/julia" "$lazygit_config_dir"
+mkdir -p "$xdg_config_dir/ghostty" "$xdg_config_dir/kero" "$xdg_config_dir/gh-dash" "$xdg_config_dir/julia" "$lazygit_config_dir"
 link_config "$DOTFILES_DIR/config/ghostty/config" "$xdg_config_dir/ghostty/config"
 link_config "$DOTFILES_DIR/config/kero/config" "$xdg_config_dir/kero/config"
-link_config "$DOTFILES_DIR/config/zed/settings.json" "$xdg_config_dir/zed/settings.json"
-link_config "$DOTFILES_DIR/config/zed/keymap.json" "$xdg_config_dir/zed/keymap.json"
-link_config "$DOTFILES_DIR/config/zed/tasks.json" "$xdg_config_dir/zed/tasks.json"
-link_config "$DOTFILES_DIR/config/zed/go-to-test.sh" "$xdg_config_dir/zed/go-to-test.sh"
-link_config "$DOTFILES_DIR/config/zed/snippets" "$xdg_config_dir/zed/snippets"
 link_config "$DOTFILES_DIR/config/nvim" "$xdg_config_dir/nvim"
 link_config "$DOTFILES_DIR/config/gh-dash/config.yml" "$xdg_config_dir/gh-dash/config.yml"
 link_config "$DOTFILES_DIR/config/lazygit/config.yml" "$lazygit_config_dir/config.yml"

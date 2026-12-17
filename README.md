@@ -1,6 +1,6 @@
 # Dotfiles
 
-My personal dotfiles configuration for Bash, Ghostty, Kero, Zed, Neovim, gh-dash, and lazygit.
+My personal dotfiles configuration for Bash, Ghostty, Kero, Neovim, gh-dash, and lazygit.
 
 ## Overview
 
@@ -27,7 +27,6 @@ This repository contains my Bash configuration files and scripts to manage them 
 
 - `config/ghostty/config` - Ghostty terminal settings
 - `config/kero/config` - Kero terminal settings
-- `config/zed/settings.json` - Zed editor settings
 - `config/nvim/` - LazyVim configuration, enabled extras, and pinned plugin versions
 - `config/gh-dash/config.yml` - gh-dash diff pager and keybindings for tuicr and ENHANCE
 - `config/lazygit/config.yml` - lazygit diff pager and keybindings for tuicr, PR merge, and New tag
@@ -64,12 +63,12 @@ The installer also installs the tooling I regularly use from the terminal during
 - lazygit
 - GitHub CLI (`gh`) with the gh-dash and gh-enhance extensions, delta, and tuicr for pull request review
 - lazysql
-- Zed (macOS only) and Neovim text editors
+- Neovim text editor
 - Node.js runtime
 - Neovim language servers for Bash, JavaScript/TypeScript, Terraform, Dockerfiles, HTML/CSS/JSON, YAML, and Helm
 - Terraform and Helm CLIs, Prettier, ripgrep, `fd`, `fzf`, and `tree-sitter-cli`
 
-The installer links Ghostty, Kero, Zed, Neovim, and gh-dash settings under `${XDG_CONFIG_HOME:-$HOME/.config}`. It links lazygit settings into the directory that `lazygit --print-config-dir` reports; on macOS that is `~/Library/Application Support/lazygit` unless `XDG_CONFIG_HOME` is set. It installs `rbenv`, `ruby-build`, and the latest stable Ruby known to `ruby-build`, then selects it as rbenv’s global default. Zed is configured to automatically install its Ruby and Terraform extensions; TypeScript and Go support are built in. The installer also installs `gopls`, `ruby-lsp`, RuboCop, and a standalone `terraform-ls` for Neovim. Existing files and directories are backed up as `.bak` (or `.bak.1`, `.bak.2`, etc. when needed) before being replaced with symbolic links.
+The installer links Ghostty, Kero, Neovim, and gh-dash settings under `${XDG_CONFIG_HOME:-$HOME/.config}`. It links lazygit settings into the directory that `lazygit --print-config-dir` reports; on macOS that is `~/Library/Application Support/lazygit` unless `XDG_CONFIG_HOME` is set. It installs `rbenv`, `ruby-build`, and the latest stable Ruby known to `ruby-build`, then selects it as rbenv’s global default. The installer also installs `gopls`, `ruby-lsp`, RuboCop, and a standalone `terraform-ls` for Neovim. Existing files and directories are backed up as `.bak` (or `.bak.1`, `.bak.2`, etc. when needed) before being replaced with symbolic links.
 
 Kero's configuration enables a Tailscale listener on port 7373. By default, Kero permits connections from the Tailscale user who owns the machine; authorized connections can run programs as the local account.
 
@@ -77,11 +76,11 @@ On each run, the installer installs or updates JULIA with `go install github.com
 
 JULIA's language servers are in `config/julia/lsp.toml`. Because `~/.config/julia/config.shared.toml` also holds local secrets, the installer does not link it: it copies `lsp.toml` into that file between two marker lines and replaces that block on each run. All JULIA profiles get these servers. Run the installer again after you edit `lsp.toml`. Do not edit the block in `config.shared.toml` directly.
 
-On Linux (tested on Ubuntu 26.04), the installer uses Homebrew in `/home/linuxbrew/.linuxbrew` and skips the macOS-only casks (Ghostty, Kero, FiraCode Nerd Font, and Zed). It starts by installing [Homebrew's Linux requirements](https://docs.brew.sh/Homebrew-on-Linux#requirements) and [ruby-build's suggested Ubuntu packages](https://github.com/rbenv/ruby-build/wiki#ubuntudebianmint) with `apt-get`, which asks for your sudo password, and it builds Ruby against Ubuntu's OpenSSL and libyaml.
+On Linux (tested on Ubuntu 26.04), the installer uses Homebrew in `/home/linuxbrew/.linuxbrew` and skips the macOS-only casks (Ghostty, Kero, and FiraCode Nerd Font). It starts by installing [Homebrew's Linux requirements](https://docs.brew.sh/Homebrew-on-Linux#requirements) and [ruby-build's suggested Ubuntu packages](https://github.com/rbenv/ruby-build/wiki#ubuntudebianmint) with `apt-get`, which asks for your sudo password, and it builds Ruby against Ubuntu's OpenSSL and libyaml.
 
 ### Neovim
 
-Run `nvim .` from a project directory. Zed is the shell and Git editor when it is installed; otherwise Neovim is. Neovim uses [LazyVim](https://www.lazyvim.org/) with a custom `julia` colorscheme that matches JULIA's active theme (`amber`, `cobalt`, `violet`, `jade`, or `crimson`) and updates live when JULIA changes themes; font and font size come from the terminal.
+Run `nvim .` from a project directory. Neovim is the default shell and Git editor. Neovim uses [LazyVim](https://www.lazyvim.org/) with a custom `julia` colorscheme that matches JULIA's active theme (`amber`, `cobalt`, `violet`, `jade`, or `crimson`) and updates live when JULIA changes themes; font and font size come from the terminal.
 
 Requires Neovim 0.11.2+ and TypeScript 7+ (which includes the native `tsc --lsp` server). The installer installs Neovim when it is missing or older than 0.11.3, plus LazyVim's CLI tools (`fd`, `fzf`, `ripgrep`, `lazygit`, and `tree-sitter-cli`), but otherwise only adds missing tools and does not upgrade existing ones; use `brew upgrade typescript` if needed. On first launch, [lazy.nvim](https://lazy.folke.io/) downloads LazyVim, its plugins, and Treesitter parsers; this needs internet access. Enabled LazyVim extras are tracked in `config/nvim/lazyvim.json` (manageable with `:LazyExtras`), and plugin revisions are tracked in `config/nvim/lazy-lock.json` (`:Lazy restore` restores them; `:Lazy update` updates them and the lockfile).
 
@@ -99,9 +98,9 @@ Language support uses LazyVim's language extras (`lang.ruby`, `lang.go`, `lang.t
 | Helm templates                      | `helm_ls`                    | Disabled to protect template syntax |
 | Bash / Shell                        | `bash-language-server`       | `shfmt`                             |
 
-Ruby executables come from the active rbenv version, without a `bundle exec` wrapper, matching Zed's launch behavior. Install `ruby-lsp` and `rubocop` for each Ruby version you use. Ruby LSP can manage its own bundle internally. RuboCop alone owns Ruby linting and save formatting to avoid duplicate diagnostics/formatters. Prettier prefers a project's local installation when available. Helm file associations come from `helm-ls.nvim` and match Zed's `templates/**/*.tpl`, `templates/**/*.yaml`, and `templates/**/*.yml` patterns.
+Ruby executables come from the active rbenv version, without a `bundle exec` wrapper. Install `ruby-lsp` and `rubocop` for each Ruby version you use. Ruby LSP can manage its own bundle internally. RuboCop alone owns Ruby linting and save formatting to avoid duplicate diagnostics/formatters. Prettier prefers a project's local installation when available. Helm file associations come from `helm-ls.nvim` and cover `templates/**/*.tpl`, `templates/**/*.yaml`, and `templates/**/*.yml` patterns.
 
-In Go and Ruby buffers, `T` in normal mode opens the matching test file, matching Zed's `Shift-T` shortcut: `file.go` → `file_test.go`, and `app/path/file.rb` or `lib/path/file.rb` → `specs/path/file_test.rb`. Existing test files stay open. `Space ;` opens the dashboard. Common LazyVim shortcuts (`Space` is the leader; pause after `Space` for which-key):
+In Go and Ruby buffers, `T` in normal mode opens the matching test file: `file.go` → `file_test.go`, and `app/path/file.rb` or `lib/path/file.rb` → `specs/path/file_test.rb`. Existing test files stay open. `Space ;` opens the dashboard. Common LazyVim shortcuts (`Space` is the leader; pause after `Space` for which-key):
 
 | Keys                                      | Action                                                      |
 | ----------------------------------------- | ----------------------------------------------------------- |

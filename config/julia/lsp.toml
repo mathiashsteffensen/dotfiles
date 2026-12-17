@@ -1,6 +1,6 @@
 # install.sh copies this into ~/.config/julia/config.shared.toml, so every JULIA profile gets it.
 
-# The Helm patterns match Zed's file_types and Neovim's filetype rules.
+# The Helm patterns match Neovim's filetype rules.
 [file_types]
 dockerfile = ["Dockerfile", "Dockerfile.*"]
 helm = [
@@ -12,8 +12,6 @@ jsonc = [
     "tsconfig*.json",
     "jsconfig*.json",
     "**/.vscode/*.json",
-    "**/zed/*.json",
-    "**/.zed/*.json",
 ]
 
 [lsp.gopls]

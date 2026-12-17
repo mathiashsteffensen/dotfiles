@@ -101,11 +101,7 @@ else
   export PATH="$HOME/bin:$HOME/.local/bin:/usr/local/bin:$PATH"
 fi
 export PATH="${BUN_INSTALL:-$HOME/.bun}/bin:$PATH"
-if command -v zed >/dev/null 2>&1; then
-  export EDITOR="zed --wait"
-else
-  export EDITOR="nvim"
-fi
+export EDITOR="nvim"
 export VISUAL="$EDITOR"
 
 # ssh-add exits 1 for a reachable agent with no identities and 2 when unreachable.

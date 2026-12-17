@@ -3,7 +3,7 @@
 
 local augroup = vim.api.nvim_create_augroup("dotfiles", { clear = true })
 
--- Match Zed's Shift-T shortcut for opening the Go or Ruby test file.
+-- Open the matching Go or Ruby test file with T.
 vim.api.nvim_create_autocmd("FileType", {
   group = augroup,
   pattern = { "go", "ruby" },
