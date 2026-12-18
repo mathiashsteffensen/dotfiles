@@ -553,6 +553,8 @@ local function build_highlights(c)
     SnacksPickerListCursorLine = { bg = c.selected },
     SnacksPickerPreviewCursorLine = { bg = c.selected },
     SnacksPickerToggle = { fg = c.badge_text, bg = c.badge },
+    SnacksPickerPathHidden = { fg = c.text },
+    SnacksPickerGitStatusUntracked = { link = "DiagnosticError" },
 
     SnacksNotifierDebug = { fg = c.text, bg = c.surface },
     SnacksNotifierBorderDebug = { fg = sink(c.subtle, c.surface, 0.5), bg = c.surface },

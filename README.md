@@ -100,6 +100,8 @@ Language support uses LazyVim's language extras (`lang.ruby`, `lang.go`, `lang.t
 
 Ruby executables come from the active rbenv version, without a `bundle exec` wrapper. Install `ruby-lsp` and `rubocop` for each Ruby version you use. Ruby LSP can manage its own bundle internally. RuboCop alone owns Ruby linting and save formatting to avoid duplicate diagnostics/formatters. Prettier prefers a project's local installation when available. Helm file associations come from `helm-ls.nvim` and cover `templates/**/*.tpl`, `templates/**/*.yaml`, and `templates/**/*.yml` patterns.
 
+Pause on a line with a diagnostic to see the full message in a wrapped popup, or press `Space c d` to open it immediately.
+
 In Go and Ruby buffers, `T` in normal mode opens the matching test file: `file.go` → `file_test.go`, and `app/path/file.rb` or `lib/path/file.rb` → `specs/path/file_test.rb`. Existing test files stay open. `Space ;` opens the dashboard. Common LazyVim shortcuts (`Space` is the leader; pause after `Space` for which-key):
 
 | Keys                                      | Action                                                      |

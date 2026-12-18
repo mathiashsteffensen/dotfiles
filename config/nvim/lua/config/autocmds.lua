@@ -3,6 +3,19 @@
 
 local augroup = vim.api.nvim_create_augroup("dotfiles", { clear = true })
 
+-- Show full diagnostics when the cursor pauses on a line.
+vim.api.nvim_create_autocmd("CursorHold", {
+  group = augroup,
+  callback = function()
+    local preview = vim.b.lsp_floating_preview
+    if preview and vim.api.nvim_win_is_valid(preview) then
+      return
+    end
+
+    vim.diagnostic.open_float({ scope = "line", focus = false, wrap = true })
+  end,
+})
+
 -- Open the matching Go or Ruby test file with T.
 vim.api.nvim_create_autocmd("FileType", {
   group = augroup,
