@@ -72,7 +72,7 @@ The installer links Ghostty, Kero, Neovim, and gh-dash settings under `${XDG_CON
 
 Kero's configuration enables a Tailscale listener on port 7373. By default, Kero permits connections from the Tailscale user who owns the machine; authorized connections can run programs as the local account.
 
-On each run, the installer installs or updates JULIA with `go install github.com/mathiashsteffensen/julia-cli/cmd/julia@latest`. Because julia-cli is a private repository, it sets `GOPRIVATE` for that command and fetches the repository over SSH, so your SSH key must have access to it. After installation, run `julia doctor` to check the setup.
+On each run, the installer installs or updates JULIA with `go install github.com/mathiashsteffensen/julia-cli/cmd/julia@latest`. The installer sets `GOPRIVATE` for that command. Your SSH key must have access to both private repositories, `julia-cli` and `tui`. After installation, run `julia doctor` to check the setup.
 
 JULIA's language servers are in `config/julia/lsp.toml`. Because `~/.config/julia/config.shared.toml` also holds local secrets, the installer does not link it: it copies `lsp.toml` into that file between two marker lines and replaces that block on each run. All JULIA profiles get these servers. Run the installer again after you edit `lsp.toml`. Do not edit the block in `config.shared.toml` directly.
 

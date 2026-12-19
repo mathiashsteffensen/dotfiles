@@ -155,7 +155,7 @@ function install_or_update_julia() {
     fi
 
     title "Installing or updating JULIA..."
-    GOPRIVATE="github.com/mathiashsteffensen/julia-cli" \
+    GOPRIVATE="github.com/mathiashsteffensen" \
         GIT_CONFIG_COUNT=1 \
         GIT_CONFIG_KEY_0="url.ssh://git@github.com/.insteadOf" \
         GIT_CONFIG_VALUE_0="https://github.com/" \
