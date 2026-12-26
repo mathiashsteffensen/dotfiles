@@ -42,9 +42,18 @@ return {
         dockerls = { mason = false },
         gopls = {
           mason = false,
+          handlers = {
+            ["textDocument/inlayHint"] = require("config.go_inlay_hints"),
+          },
           settings = {
             gopls = {
               analyses = { ST1000 = false },
+              hints = {
+                assignVariableTypes = false,
+                compositeLiteralTypes = false,
+                functionTypeParameters = false,
+                rangeVariableTypes = false,
+              },
             },
           },
         },

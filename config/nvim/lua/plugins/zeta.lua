@@ -8,26 +8,23 @@ return {
       {
         "<M-Tab>",
         function()
-          if require("cursortab").accept() then
-            return ""
+          if not require("cursortab").accept() then
+            require("cursortab.daemon").send_event("trigger_completion")
           end
-          return "<Plug>(AutocompleteRequest)"
         end,
         mode = { "n", "i" },
-        expr = true,
         desc = "Accept or Request Autocomplete Edit",
       },
     },
     opts = {
       provider = {
-        type = "zeta-2.1",
+        type = "zeta-2.1", -- Cursortab's prompt format, not the LM Studio model ID.
         url = "http://127.0.0.1:1234",
-        model = "zeta-2.1",
+        model = "zeta-2.1@q4_k_m",
       },
       keymaps = {
         accept = false,
         partial_accept = false,
-        trigger = "<Plug>(AutocompleteRequest)",
       },
       ui = {
         jump = { text = " ⌥Tab " },
