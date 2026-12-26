@@ -1,3 +1,6 @@
+gui:
+  showNumstatInFilesView: true
+
 git:
   diffRenderers:
     - colorArg: always
