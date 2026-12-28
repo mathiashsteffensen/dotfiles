@@ -6,6 +6,7 @@ pager:
 # Where PR checkout (and RepoPath in keybindings) finds local clones.
 repoPaths:
   mathiashsteffensen/*: ~/code/*
+  mhs-dev-lab/*: ~/code/*
   quantrading-dev/*: ~/code/*
   Driversnote-Dev/*: ~/code/*
 

@@ -155,11 +155,11 @@ function install_or_update_julia() {
     fi
 
     title "Installing or updating JULIA..."
-    GOPRIVATE="github.com/mathiashsteffensen" \
+    GOPRIVATE="github.com/mhs-dev-lab" \
         GIT_CONFIG_COUNT=1 \
         GIT_CONFIG_KEY_0="url.ssh://git@github.com/.insteadOf" \
         GIT_CONFIG_VALUE_0="https://github.com/" \
-        go install github.com/mathiashsteffensen/julia-cli/cmd/julia@latest
+        go install github.com/mhs-dev-lab/julia-cli/cmd/julia@latest
 }
 
 function install_ruby_gem_if_not_present() {
