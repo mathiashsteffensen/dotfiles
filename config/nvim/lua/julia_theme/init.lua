@@ -7,16 +7,12 @@ local watcher_initialized = false
 local poll_handles = {}
 local poll_interval_ms = 250
 
-local function env_dir(var, fallback_suffix)
-  local value = vim.env[var]
-  if value and value ~= "" then
-    return value .. "/julia"
-  end
-  local home = vim.env.HOME
-  if home and home ~= "" then
-    return home .. fallback_suffix
-  end
+local config_home = vim.env.XDG_CONFIG_HOME
+if not config_home or not config_home:match("^/") then
+  config_home = vim.fn.expand("~/.config")
 end
+local config_dir = config_home .. "/julia"
+local theme_path = config_home .. "/mathiashsteffensen/tui/theme"
 
 local function read_file(path)
   local file = io.open(path, "r")
@@ -28,35 +24,29 @@ local function read_file(path)
   return content
 end
 
-local function read_json_theme(path, case_insensitive)
+local function read_json_theme(path)
   local content = read_file(path)
   if not content then
-    return nil, false
+    return nil
   end
   local ok, data = pcall(vim.json.decode, content)
   if not ok or type(data) ~= "table" then
-    return nil, false
+    return nil
   end
 
-  if type(data.theme) == "string" then
-    return data.theme, true
-  end
-
-  if case_insensitive then
-    for key, value in pairs(data) do
-      if type(key) == "string" and key:lower() == "theme" and type(value) == "string" then
-        return value, true
-      end
+  for key, value in pairs(data) do
+    if type(key) == "string" and key:lower() == "theme" and type(value) == "string" then
+      return value
     end
   end
 
-  return nil, false
+  return nil
 end
 
 local function read_toml_theme(path)
   local content = read_file(path)
   if not content then
-    return nil, false
+    return nil
   end
 
   for line in content:gmatch("[^\r\n]+") do
@@ -71,52 +61,38 @@ local function read_toml_theme(path)
       if key and key:lower() == "theme" then
         local parsed = value:match('^"([^"\r\n]*)"') or value:match("^'([^'\r\n]*)'")
         if parsed ~= nil then
-          return parsed, true
+          return parsed
         end
       end
     end
   end
 
-  return nil, false
+  return nil
 end
 
 -- Mirrors julia-cli's FilePath: prefer .toml whenever it exists, otherwise .json.
-local function read_config_layer_theme(dir, base)
-  local toml_path = dir .. "/" .. base .. ".toml"
+local function read_config_layer_theme(base)
+  local toml_path = config_dir .. "/" .. base .. ".toml"
   if vim.uv.fs_lstat(toml_path) then
     return read_toml_theme(toml_path)
   end
 
-  local json_path = dir .. "/" .. base .. ".json"
+  local json_path = config_dir .. "/" .. base .. ".json"
   if vim.uv.fs_lstat(json_path) then
-    return read_json_theme(json_path, true)
+    return read_json_theme(json_path)
   end
 
-  return nil, false
+  return nil
 end
 
--- Precedence matches julia-cli: config.{toml,json} > config.shared.{toml,json} > preferences.json > amber.
 function M.detect()
-  local config_dir = env_dir("XDG_CONFIG_HOME", "/.config/julia")
-  if config_dir then
-    local theme, found = read_config_layer_theme(config_dir, "config")
-    if not found then
-      theme, found = read_config_layer_theme(config_dir, "config.shared")
-    end
-    if found and theme and palettes.themes[theme] then
-      return theme
-    end
+  local theme = read_config_layer_theme("config") or read_config_layer_theme("config.shared")
+  if palettes.themes[theme] then
+    return theme
   end
 
-  local state_dir = env_dir("XDG_STATE_HOME", "/.local/state/julia")
-  if state_dir then
-    local theme, found = read_json_theme(state_dir .. "/preferences.json", false)
-    if found and theme and palettes.themes[theme] then
-      return theme
-    end
-  end
-
-  return palettes.default
+  local saved = vim.trim(read_file(theme_path) or "")
+  return palettes.themes[saved] and saved or palettes.default
 end
 
 function M.current()
@@ -693,7 +669,7 @@ end
 -- directory fs_event watches subtrees recursively via FSEvents on macOS, while
 -- fs_poll tracks atomic renames, creations, and deletions on individual paths.
 local function watch_file(path)
-  if not path or poll_handles[path] then
+  if poll_handles[path] then
     return
   end
 
@@ -720,18 +696,11 @@ local function watch_file(path)
 end
 
 local function ensure_watchers()
-  local state_dir = env_dir("XDG_STATE_HOME", "/.local/state/julia")
-  if state_dir then
-    watch_file(state_dir .. "/preferences.json")
-  end
-
-  local config_dir = env_dir("XDG_CONFIG_HOME", "/.config/julia")
-  if config_dir then
-    watch_file(config_dir .. "/config.toml")
-    watch_file(config_dir .. "/config.json")
-    watch_file(config_dir .. "/config.shared.toml")
-    watch_file(config_dir .. "/config.shared.json")
-  end
+  watch_file(theme_path)
+  watch_file(config_dir .. "/config.toml")
+  watch_file(config_dir .. "/config.json")
+  watch_file(config_dir .. "/config.shared.toml")
+  watch_file(config_dir .. "/config.shared.json")
 end
 
 local function stop_watchers()
